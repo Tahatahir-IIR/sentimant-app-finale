@@ -50,3 +50,10 @@ htmlcov/
 # le rapport du vérificateur est joint à la release, pas commité
 sentiment_app/modele/*.joblib
 docs/livrable-tp4.txt
+
+# TP7
+data/chroma/
+!data/corpus/
+!data/corpus/**
+!data/eval/
+!data/eval/**

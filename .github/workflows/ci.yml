@@ -21,7 +21,7 @@ jobs:
       - name: mypy
         run: . .venv/bin/activate && mypy api
       - name: Tests et couverture
-        run: . .venv/bin/activate && pytest -q --cov=api --cov-report=term-missing --cov-fail-under=95
+        run: . .venv/bin/activate && pytest -q --ignore=tests/test_rag.py --cov=api --cov-report=term-missing --cov-fail-under=95
       - name: Roue installée hors du dépôt (TP6)
         run: |
           . .venv/bin/activate && python -m build --wheel

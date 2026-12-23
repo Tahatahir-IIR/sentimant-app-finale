@@ -11,6 +11,9 @@ tête de file. Le dépôt grandit chaque semaine ; rien n'est jeté.
 | TP3 | API FastAPI : `GET /health`, `POST /predict` | `api/` | `docs/semaine3.md` |
 | TP4 | Tests aux limites et d'intégration, abstention `INDETERMINE`, jeu d'or, ruff, mypy, pre-commit | `tests/`, `data/jeu_or.csv` | `docs/semaine4.md` |
 | TP5 | Interface Streamlit, cliente de l'API | `ui/` | `docs/semaine5.md` |
+| TP6 | Paquet installable `sentiment-app` et commande CLI `sentiment` | `sentiment_app/`, `dist/` | `docs/semaine6.md` |
+| TP7 | Assistant RAG local (`qwen2.5:3b`, ChromaDB, citations vérifiées, interface dédiée) | `rag/`, `llm/`, `api/rag_router.py`, `ui/rag_app.py` | `docs/RAPPORT_TP7.md` |
+| TP8 | Pipeline Kubeflow (KFP + Docker `tp8-kfp`, cache, promotion et refus) | `tp8/` | `docs/RAPPORT_TP8.md` |
 
 État actuel : `98 passed, 1 xfailed`, couverture de `api/` à 100 %, `ruff` et `mypy` muets, CI verte.
 
@@ -100,13 +103,16 @@ sentiment-app/
 ├── requirements.txt, requirements-dev.txt, pyproject.toml, pytest.ini, .pre-commit-config.yaml
 ├── .github/workflows/ci.yml   # intégration continue
 ├── src/                       # TP2 : make_demo, train, evaluate, predict ; TP4 : courbe_seuil, bilan_jeu_or
-├── api/                       # TP3 : main (routes), schemas (contrat Pydantic), model (seuil, étiquettes)
-├── ui/                        # TP5 : app (la page), client (les appels à l'API)
-├── tests/                     # pytest, TP1 à TP5
-├── data/                      # sample_reviews.csv, jeu_or.csv, avis_exemple.csv ; le reste est régénérable
+├── api/                       # TP3 : main, schemas, model ; TP7 : rag_router, rag_main
+├── ui/                        # TP5 : app, client, graphiques ; TP7 : rag_app (port 8502)
+├── sentiment_app/             # TP6 : paquet installable et commande CLI sentiment
+├── rag/, llm/, pieges/        # TP7 : pipeline RAG local, client Ollama, document piège T8
+├── tp8/                       # TP8 : pipeline Kubeflow (Dockerfile, pipeline.py, lancer.py)
+├── tests/                     # pytest, TP1 à TP7
+├── data/                      # sample_reviews.csv, jeu_or.csv, avis_exemple.csv, corpus/, eval/
 ├── models/                    # metrics.json seulement : le modèle n'est jamais commité
-├── docs/                      # cadrage/ (fiches du TP1), semaine2.md à semaine5.md
-├── scripts/                   # setup, diagnostic, création de fiche, clone de vérification
+├── docs/                      # cadrage/, semaine2..6.md, fiche-modele.md, RAPPORT_TP7.md, RAPPORT_TP8.md
+├── scripts/                   # setup, diagnostic, vérification, scripts t1..t5 TP7
 ├── notebooks/                 # variantes Colab
 └── exemples/                  # scripts d'aperçu fournis avec le TP1, non notés
 ```

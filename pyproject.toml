@@ -16,8 +16,20 @@ check_untyped_defs = true
 warn_unused_ignores = true
 
 [[tool.mypy.overrides]]
-module = ["joblib", "joblib.*", "sklearn", "sklearn.*", "pandas", "pandas.*", "uvicorn", "uvicorn.*"]
+module = [
+    "joblib", "joblib.*",
+    "sklearn", "sklearn.*",
+    "pandas", "pandas.*",
+    "uvicorn", "uvicorn.*",
+    "sentence_transformers", "sentence_transformers.*",
+    "chromadb", "chromadb.*",
+    "openai", "openai.*",
+    "dotenv", "dotenv.*",
+]
 ignore_missing_imports = true
+
+[tool.coverage.run]
+omit = ["api/rag_main.py", "api/rag_router.py"]
 
 [tool.coverage.report]
 show_missing = true

@@ -12,6 +12,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.model import load_model
 from api.schemas import HealthResponse, PredictRequest, PredictResponse
 
+try:
+    import chromadb  # noqa: F401
+
+    from api.rag_router import router as rag_router
+    from rag.generate import RagPipeline
+except ImportError:  # pragma: no cover  (installation roue/CI sans dépendances RAG)
+    rag_router = None  # type: ignore[assignment]
+    RagPipeline = None  # type: ignore[assignment,misc]
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("sentiment_api")
 
@@ -22,6 +31,8 @@ async def lifespan(app: FastAPI):
     logger.info("Démarrage de l'API...")
     app.state.classifier = load_model()
     logger.info("Modèle chargé avec succès : %s", app.state.classifier.model_name)
+    if RagPipeline is not None:  # pragma: no cover
+        app.state.rag = RagPipeline()
     yield
     logger.info("Arrêt de l'API")
 
@@ -41,6 +52,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+if rag_router is not None:  # pragma: no cover
+    app.include_router(rag_router)
 
 
 def _classifier():
